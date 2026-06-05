@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pétale — Premium Florist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --cream: #FAF7F2;
+    --sage: #8A9E7F;
+    --sage-light: #C8D8BF;
+    --sage-dark: #4A6741;
+    --rose: #D4927A;
+    --rose-light: #EDD5C8;
+    --rose-dark: #9E5A3F;
+    --ivory: #F2EDE4;
+    --charcoal: #2C2C2A;
+    --muted: #7A7670;
+    --border: rgba(44,44,42,0.1);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5%;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--rose); }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--charcoal); }
+  .nav-actions { display: flex; align-items: center; gap: 1.2rem; }
+  .nav-icon {
+    width: 38px; height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s;
+    background: transparent;
+  }
+  .nav-icon:hover { background: var(--ivory); border-color: var(--sage); }
+  .nav-icon svg { width: 16px; height: 16px; stroke: var(--charcoal); fill: none; stroke-width: 1.5; }
+  .cart-badge {
+    position: relative;
+  }
+  .cart-badge::after {
+    content: '3';
+    position: absolute;
+    top: -2px; right: -2px;
+    width: 16px; height: 16px;
+    background: var(--rose);
+    color: white;
+    font-size: 9px;
+    font-weight: 500;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6% 5% 6% 7%;
+    position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px;
+    background: var(--rose-light);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rose-dark);
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--rose);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--sage-dark);
+  }
+  .hero-subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 400px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 1rem 2.2rem;
+    background: var(--charcoal);
+    color: white;
+    border: none; border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--sage-dark); transform: translateY(-2px); }
+  .btn-outline {
+    padding: 1rem 2.2rem;
+    background: transparent;
+    color: var(--charcoal);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--sage); color: var(--sage-dark); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img-wrap {
+    position: absolute; inset: 0;
+    background: var(--ivory);
+  }
+  .hero-floral-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 30%, rgba(212,146,122,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 30% 80%, rgba(138,158,127,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 70%, rgba(200,216,191,0.4) 0%, transparent 60%);
+  }
+  .flower-svg-wrap {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .floating-tag {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 0.9rem 1.2rem;
+    box-shadow: 0 8px 32px rgba(44,44,42,0.12);
+    font-size: 0.8rem;
+    z-index: 5;
+  }
+  .tag-top {
+    top: 15%; right: 8%;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .tag-top .dot {
+    width: 32px; height: 32px;
+    background: var(--sage-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .tag-top strong { display: block; font-weight: 500; color: var(--charcoal); font-size: 0.85rem; }
+  .tag-top span { color: var(--muted); font-size: 0.75rem; }
+  .tag-bottom {
+    bottom: 15%; left: 8%;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .tag-bottom .dot {
+    width: 32px; height: 32px;
+    background: var(--rose-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .tag-bottom strong { display: block; font-weight: 500; color: var(--charcoal); font-size: 0.85rem; }
+  .tag-bottom span { color: var(--muted); font-size: 0.75rem; }
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+    z-index: 5;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+  /* ---- SECTION COMMON ---- */
+  section { padding: 7rem 7%; }
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-tag::before {
+    content: '';
+    width: 28px; height: 1px;
+    background: var(--rose);
+    display: inline-block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--sage-dark); }
+  .section-sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 520px;
+  }
+
+  /* ---- OCCASIONS ---- */
+  .occasions { background: var(--ivory); }
+  .occasions-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .occasions-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.2rem;
+  }
+  .occasion-card {
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    aspect-ratio: 3/4;
+    transition: transform 0.3s ease;
+  }
+  .occasion-card:hover { transform: translateY(-6px); }
+  .occasion-card:hover .occasion-overlay { opacity: 1; }
+  .occasion-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.4s ease;
+  }
+  .occasion-card:hover .occasion-bg { transform: scale(1.04); }
+  .oc1 .occasion-bg { background: linear-gradient(160deg, #D4C5B2 0%, #B5A08A 100%); }
+  .oc2 .occasion-bg { background: linear-gradient(160deg, #E8C4B8 0%, #C9907A 100%); }
+  .oc3 .occasion-bg { background: linear-gradient(160deg, #C4D4B8 0%, #8AAF7A 100%); }
+  .oc4 .occasion-bg { background: linear-gradient(160deg, #C8C0DC 0%, #9A8FC0 100%); }
+  .oc5 .occasion-bg { background: linear-gradient(160deg, #D4BCBC 0%, #B08080 100%); }
+  .occasion-icon {
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%,-60%);
+    font-size: 3rem;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+  }
+  .occasion-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 1.5rem 1rem 1.2rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.45), transparent);
+    color: white;
+    text-align: center;
+  }
+  .occasion-label strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .occasion-label span {
+    font-size: 0.72rem;
+    opacity: 0.85;
+  }
+  .occasion-overlay {
+    position: absolute; inset: 0;
+    background: rgba(74,103,65,0.2);
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 20px;
+  }
+
+  /* ---- FEATURED PRODUCTS ---- */
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .product-card {
+    border-radius: 20px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+  }
+  .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(44,44,42,0.1); }
+  .product-img {
+    height: 240px;
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .p1 .product-img { background: linear-gradient(145deg, #F0E8E0 0%, #E5D5C0 100%); }
+  .p2 .product-img { background: linear-gradient(145deg, #F0E4E8 0%, #E5C8D0 100%); }
+  .p3 .product-img { background: linear-gradient(145deg, #E4EDE0 0%, #C8DCC0 100%); }
+  .p4 .product-img { background: linear-gradient(145deg, #E8E4F0 0%, #D0C8E5 100%); }
+  .product-flower { font-size: 4rem; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.12)); }
+  .wishlist-btn {
+    position: absolute; top: 12px; right: 12px;
+    width: 34px; height: 34px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: none; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+    font-size: 0.9rem;
+  }
+  .wishlist-btn:hover { transform: scale(1.1); background: var(--rose-light); }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    padding: 4px 10px;
+    background: var(--sage-dark);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 100px;
+  }
+  .product-info { padding: 1.3rem 1.3rem 1.5rem; }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.3rem;
+  }
+  .product-desc { font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.6; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .product-price span { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; margin-left: 6px; font-family: 'DM Sans', sans-serif; font-weight: 300; }
+  .add-btn {
+    width: 36px; height: 36px;
+    background: var(--charcoal);
+    color: white;
+    border: none; border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .add-btn:hover { background: var(--sage-dark); transform: scale(1.1); }
+  .product-stars { font-size: 0.72rem; color: var(--rose); margin-bottom: 0.2rem; }
+
+  /* ---- WHY US ---- */
+  .why-us { background: var(--sage-dark); color: white; position: relative; overflow: hidden; }
+  .why-us::before {
+    content: '';
+    position: absolute; top: -50%; right: -10%;
+    width: 500px; height: 500px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .why-us::after {
+    content: '';
+    position: absolute; bottom: -30%; left: -5%;
+    width: 350px; height: 350px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 50%;
+  }
+  .why-inner {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: center; position: relative; z-index: 2;
+  }
+  .why-left .section-tag { color: var(--sage-light); }
+  .why-left .section-tag::before { background: var(--sage-light); }
+  .why-left .section-title { color: white; }
+  .why-left .section-sub { color: rgba(255,255,255,0.65); max-width: 100%; }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .why-card {
+    padding: 2rem;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    transition: all 0.3s;
+  }
+  .why-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+  .why-icon {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .why-card h4 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: white;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+  .why-card p { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
+
+  /* ---- TESTIMONIALS ---- */
+  .testimonials { background: var(--cream); }
+  .test-header {
+    text-align: center; margin-bottom: 4rem;
+  }
+  .test-header .section-tag { justify-content: center; }
+  .test-header .section-tag::before { display: none; }
+  .test-header .section-sub { margin: 0 auto; text-align: center; }
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .test-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.2rem;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .test-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(44,44,42,0.08); }
+  .test-card.featured {
+    background: var(--sage-dark);
+    border-color: var(--sage-dark);
+  }
+  .test-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--sage-light);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .test-card.featured .test-quote { color: rgba(255,255,255,0.3); }
+  .test-text {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .test-card.featured .test-text { color: rgba(255,255,255,0.8); }
+  .test-stars { color: var(--rose); font-size: 0.8rem; margin-bottom: 1.2rem; letter-spacing: 0.1em; }
+  .test-author { display: flex; align-items: center; gap: 12px; }
+  .test-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 500;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .av1 { background: var(--rose-light); color: var(--rose-dark); }
+  .av2 { background: var(--sage-light); color: var(--sage-dark); }
+  .av3 { background: #E8E4F0; color: #9A8FC0; }
+  .test-card.featured .av2 { background: rgba(255,255,255,0.15); color: white; }
+  .test-name { font-size: 0.9rem; font-weight: 500; color: var(--charcoal); }
+  .test-card.featured .test-name { color: white; }
+  .test-role { font-size: 0.75rem; color: var(--muted); }
+  .test-card.featured .test-role { color: rgba(255,255,255,0.6); }
+
+  /* ---- NEWSLETTER ---- */
+  .newsletter {
+    background: var(--ivory);
+    text-align: center;
+    padding: 6rem 7%;
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter::before {
+    content: '🌸';
+    position: absolute; font-size: 12rem; opacity: 0.07;
+    top: -2rem; left: -2rem;
+  }
+  .newsletter::after {
+    content: '🌿';
+    position: absolute; font-size: 10rem; opacity: 0.07;
+    bottom: -1rem; right: 2rem;
+  }
+  .newsletter-inner { max-width: 600px; margin: 0 auto; position: relative; z-index: 2; }
+  .newsletter .section-tag { justify-content: center; }
+  .newsletter .section-tag::before { display: none; }
+  .newsletter .section-title { margin-bottom: 0.8rem; }
+  .newsletter .section-sub { margin: 0 auto 2.5rem; text-align: center; }
+  .email-form {
+    display: flex; gap: 0; max-width: 460px; margin: 0 auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(44,44,42,0.08);
+  }
+  .email-input {
+    flex: 1;
+    border: none; outline: none;
+    padding: 1rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    background: transparent;
+  }
+  .email-input::placeholder { color: var(--muted); }
+  .email-submit {
+    padding: 0.8rem 1.8rem;
+    background: var(--charcoal);
+    color: white;
+    border: none; border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin: 5px;
+    transition: all 0.2s;
+  }
+  .email-submit:hover { background: var(--sage-dark); }
+  .newsletter-perks {
+    display: flex; justify-content: center; gap: 2rem; margin-top: 1.5rem; flex-wrap: wrap;
+  }
+  .newsletter-perk { font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .newsletter-perk::before { content: '✓'; color: var(--sage-dark); font-weight: 700; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.65);
+    padding: 5rem 7% 2rem;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand .nav-logo { color: white; display: inline-block; margin-bottom: 1rem; font-size: 1.8rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.8; margin-bottom: 1.5rem; max-width: 260px; }
+  .footer-socials { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 0.9rem;
+    transition: all 0.2s;
+    background: transparent;
+  }
+  .social-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
+  .footer-col h5 {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 1.5rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-col ul a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: white; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.78rem;
+  }
+  .footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
+  .footer-bottom a:hover { color: white; }
+  .footer-payments { display: flex; gap: 8px; align-items: center; }
+  .pay-pill {
+    padding: 4px 10px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 6px;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-badge { animation: fadeUp 0.6s ease both; }
+  .hero-title { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-subtitle { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-actions { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-stats { animation: fadeUp 0.6s 0.4s ease both; }
+  .floating-tag { animation: fadeUp 0.7s 0.5s ease both; }
+
+  /* ---- PROMO BANNER ---- */
+  .promo-banner {
+    background: var(--rose);
+    color: white;
+    text-align: center;
+    padding: 0.7rem 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    font-weight: 400;
+  }
+  .promo-banner strong { font-weight: 500; }
+
+  /* ---- VIEW ALL LINK ---- */
+  .view-all {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--charcoal); text-decoration: none;
+    border-bottom: 1px solid var(--charcoal);
+    padding-bottom: 2px;
+    transition: all 0.2s;
+  }
+  .view-all:hover { color: var(--sage-dark); border-color: var(--sage-dark); gap: 14px; }
+  .view-all svg { width: 14px; height: 14px; }
+
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .occasions-grid { grid-template-columns: repeat(3, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 680px) {
+    section { padding: 5rem 5%; }
+    .occasions-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: 1fr; }
+    .test-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+  🌸 Free same-day delivery on orders over ₹999 — Use code <strong>BLOOM20</strong> for 20% off your first order
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">Pétale<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#occasions">Occasions</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="nav-icon" aria-label="Account">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+    <button class="nav-icon cart-badge" aria-label="Cart">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-badge">New Arrivals 2025</div>
+    <h1 class="hero-title">
+      Where Every<br/>Bloom Tells a<br/><em>Story</em>
+    </h1>
+    <p class="hero-subtitle">
+      Handcrafted floral arrangements made with love and the freshest blooms. From intimate gestures to grand celebrations.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Shop Now</a>
+      <a href="#occasions" class="btn-outline">Browse Occasions</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">12k+</span>
+        <span class="hero-stat-label">Happy Customers</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">300+</span>
+        <span class="hero-stat-label">Floral Designs</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">4.9★</span>
+        <span class="hero-stat-label">Avg. Rating</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <div class="hero-floral-bg"></div>
+      <div class="flower-svg-wrap">
+        <svg width="420" height="520" viewBox="0 0 420 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Main vase -->
+          <ellipse cx="210" cy="480" rx="70" ry="16" fill="#D4C5B2" opacity="0.5"/>
+          <path d="M170 400 Q155 450 150 470 Q180 490 210 490 Q240 490 270 470 Q265 450 250 400 Z" fill="#C8B89A"/>
+          <path d="M180 390 Q170 380 175 360 Q210 350 245 360 Q250 380 240 390 Z" fill="#BCA888"/>
+          <path d="M185 370 Q195 340 210 330 Q225 340 235 370 Z" fill="#D4C5B2"/>
+          <!-- Water -->
+          <ellipse cx="210" cy="380" rx="28" ry="10" fill="#B8D4E8" opacity="0.4"/>
+          <!-- Stems -->
+          <path d="M210 380 Q200 320 185 260 Q180 200 175 150" stroke="#6B8F5E" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M210 380 Q215 310 225 250 Q230 200 235 155" stroke="#8A9E7F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M210 380 Q198 330 190 290 Q185 240 188 180" stroke="#5A7A50" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M210 380 Q222 320 228 270 Q235 220 230 175" stroke="#7A9270" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M210 380 Q208 340 205 300 Q200 260 198 200" stroke="#6B8F5E" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Leaves -->
+          <path d="M185 280 Q165 260 155 240 Q175 245 185 260 Z" fill="#7AB860" opacity="0.85"/>
+          <path d="M230 300 Q255 280 262 258 Q242 268 230 282 Z" fill="#8AC870" opacity="0.85"/>
+          <path d="M188 220 Q168 200 162 178 Q182 188 190 205 Z" fill="#5A9848" opacity="0.8"/>
+          <path d="M228 240 Q248 218 255 196 Q235 210 227 226 Z" fill="#6AA858" opacity="0.8"/>
+          <!-- Rose - large center -->
+          <circle cx="200" cy="135" r="38" fill="#E8A090" opacity="0.9"/>
+          <circle cx="200" cy="135" r="30" fill="#DC8870"/>
+          <circle cx="200" cy="135" r="22" fill="#D07060"/>
+          <ellipse cx="195" cy="128" rx="14" ry="10" fill="#E89080" opacity="0.7"/>
+          <!-- Ranunculus - top right -->
+          <circle cx="238" cy="110" r="28" fill="#F0C8D0" opacity="0.9"/>
+          <circle cx="238" cy="110" r="21" fill="#EAB4BC"/>
+          <circle cx="238" cy="110" r="15" fill="#E4A0A8"/>
+          <circle cx="238" cy="110" r="10" fill="#DE8C94"/>
+          <circle cx="238" cy="110" r="6" fill="#D87880"/>
+          <!-- White daisy - left -->
+          <g transform="translate(170, 160)">
+            <circle cx="0" cy="0" r="8" fill="#F5E8D0"/>
+            <ellipse cx="-16" cy="0" rx="10" ry="5" fill="white" opacity="0.92" transform="rotate(-10 -16 0)"/>
+            <ellipse cx="16" cy="0" rx="10" ry="5" fill="white" opacity="0.92" transform="rotate(10 16 0)"/>
+            <ellipse cx="0" cy="-16" rx="5" ry="10" fill="white" opacity="0.92" transform="rotate(-5 0 -16)"/>
+            <ellipse cx="0" cy="16" rx="5" ry="10" fill="white" opacity="0.92" transform="rotate(5 0 16)"/>
+            <ellipse cx="-12" cy="-12" rx="8" ry="4" fill="white" opacity="0.88" transform="rotate(-45 -12 -12)"/>
+            <ellipse cx="12" cy="-12" rx="8" ry="4" fill="white" opacity="0.88" transform="rotate(45 12 -12)"/>
+            <ellipse cx="-12" cy="12" rx="8" ry="4" fill="white" opacity="0.88" transform="rotate(45 -12 12)"/>
+            <ellipse cx="12" cy="12" rx="8" ry="4" fill="white" opacity="0.88" transform="rotate(-45 12 12)"/>
+          </g>
+          <!-- Lavender sprig -->
+          <path d="M233 165 Q235 145 233 125" stroke="#8B80C8" stroke-width="2" fill="none"/>
+          <ellipse cx="232" cy="162" rx="4" ry="6" fill="#A090D8" opacity="0.8"/>
+          <ellipse cx="234" cy="155" rx="4" ry="6" fill="#9880C8" opacity="0.8"/>
+          <ellipse cx="233" cy="148" rx="3.5" ry="5" fill="#8870B8" opacity="0.8"/>
+          <ellipse cx="232" cy="142" rx="3" ry="4" fill="#7860A8" opacity="0.7"/>
+          <ellipse cx="233" cy="137" rx="2.5" ry="3" fill="#6850A0" opacity="0.6"/>
+          <!-- Small buds -->
+          <circle cx="185" cy="175" r="9" fill="#E8C8A0" opacity="0.85"/>
+          <circle cx="185" cy="175" r="6" fill="#DEB880"/>
+          <circle cx="220" cy="180" r="8" fill="#C8E0C0" opacity="0.85"/>
+          <circle cx="220" cy="180" r="5" fill="#A8C8A0"/>
+          <!-- Eucalyptus bits -->
+          <ellipse cx="175" cy="320" rx="12" ry="8" fill="#90B890" opacity="0.7" transform="rotate(-20 175 320)"/>
+          <ellipse cx="240" cy="340" rx="11" ry="7" fill="#80A880" opacity="0.7" transform="rotate(25 240 340)"/>
+        </svg>
+      </div>
+      <!-- Floating tags -->
+      <div class="floating-tag tag-top">
+        <div class="dot">🌹</div>
+        <div>
+          <strong>Fresh Roses</strong>
+          <span>Delivered today</span>
+        </div>
+      </div>
+      <div class="floating-tag tag-bottom">
+        <div class="dot">⭐</div>
+        <div>
+          <strong>4.9 / 5 Rating</strong>
+          <span>From 12k+ reviews</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- OCCASIONS -->
+<section class="occasions" id="occasions">
+  <div class="occasions-header">
+    <div>
+      <p class="section-tag">Shop By Occasion</p>
+      <h2 class="section-title">The Perfect<br/>Flowers for <em>Every Moment</em></h2>
+    </div>
+    <a href="#" class="view-all">
+      View All
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+  <div class="occasions-grid">
+    <div class="occasion-card oc1">
+      <div class="occasion-bg"></div>
+      <div class="occasion-icon">💍</div>
+      <div class="occasion-label">
+        <strong>Wedding</strong>
+        <span>48 arrangements</span>
+      </div>
+      <div class="occasion-overlay"></div>
+    </div>
+    <div class="occasion-card oc2">
+      <div class="occasion-bg"></div>
+      <div class="occasion-icon">🎂</div>
+      <div class="occasion-label">
+        <strong>Birthday</strong>
+        <span>72 arrangements</span>
+      </div>
+      <div class="occasion-overlay"></div>
+    </div>
+    <div class="occasion-card oc3">
+      <div class="occasion-bg"></div>
+      <div class="occasion-icon">💑</div>
+      <div class="occasion-label">
+        <strong>Anniversary</strong>
+        <span>36 arrangements</span>
+      </div>
+      <div class="occasion-overlay"></div>
+    </div>
+    <div class="occasion-card oc4">
+      <div class="occasion-bg"></div>
+      <div class="occasion-icon">🤍</div>
+      <div class="occasion-label">
+        <strong>Sympathy</strong>
+        <span>24 arrangements</span>
+      </div>
+      <div class="occasion-overlay"></div>
+    </div>
+    <div class="occasion-card oc5">
+      <div class="occasion-bg"></div>
+      <div class="occasion-icon">🎁</div>
+      <div class="occasion-label">
+        <strong>Just Because</strong>
+        <span>60 arrangements</span>
+      </div>
+      <div class="occasion-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <div>
+      <p class="section-tag">Our Collection</p>
+      <h2 class="section-title">Featured<br/><em>Arrangements</em></h2>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1rem">
+      <p class="section-sub" style="text-align:right;max-width:360px">
+        Each bouquet is crafted fresh to order using seasonal blooms from our partner farms.
+      </p>
+      <a href="#" class="view-all">
+        View All Products
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="products-grid">
+    <div class="product-card p1">
+      <div class="product-img">
+        <span class="product-flower">🌹</span>
+        <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+        <span class="product-badge">Bestseller</span>
+      </div>
+      <div class="product-info">
+        <div class="product-stars">★★★★★</div>
+        <h3 class="product-name">Romantic Blush Bouquet</h3>
+        <p class="product-desc">Red & blush roses with baby's breath and eucalyptus</p>
+        <div class="product-footer">
+          <div class="product-price">₹1,299 <span>₹1,599</span></div>
+          <button class="add-btn" aria-label="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card p2">
+      <div class="product-img">
+        <span class="product-flower">🌸</span>
+        <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+        <span class="product-badge">New</span>
+      </div>
+      <div class="product-info">
+        <div class="product-stars">★★★★★</div>
+        <h3 class="product-name">Cherry Blossom Dream</h3>
+        <p class="product-desc">Seasonal cherry blossoms with soft pink peonies</p>
+        <div class="product-footer">
+          <div class="product-price">₹1,499</div>
+          <button class="add-btn" aria-label="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card p3">
+      <div class="product-img">
+        <span class="product-flower">🌻</span>
+        <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-stars">★★★★☆</div>
+        <h3 class="product-name">Sunshine Garden Bunch</h3>
+        <p class="product-desc">Cheerful sunflowers with seasonal greens and daisies</p>
+        <div class="product-footer">
+          <div class="product-price">₹899 <span>₹1,099</span></div>
+          <button class="add-btn" aria-label="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card p4">
+      <div class="product-img">
+        <span class="product-flower">💐</span>
+        <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+        <span class="product-badge">Popular</span>
+      </div>
+      <div class="product-info">
+        <div class="product-stars">★★★★★</div>
+        <h3 class="product-name">Royal Lilac Medley</h3>
+        <p class="product-desc">Lavender, wisteria and lilac blooms in a luxe wrap</p>
+        <div class="product-footer">
+          <div class="product-price">₹1,799</div>
+          <button class="add-btn" aria-label="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY SHOP WITH US -->
+<section class="why-us" id="why">
+  <div class="why-inner">
+    <div class="why-left">
+      <p class="section-tag">Why Pétale</p>
+      <h2 class="section-title" style="color:white">The Pétale<br/><em style="color:var(--sage-light)">Promise</em></h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.65);max-width:100%;margin-top:0.5rem">
+        We believe every flower has a story. Ours starts with ethically sourced blooms and ends with a smile at your door.
+      </p>
+      <a href="#" class="btn-outline" style="margin-top:2rem;border-color:rgba(255,255,255,0.25);color:white">
+        Learn Our Story
+      </a>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🌿</div>
+        <h4>Farm-Fresh Blooms</h4>
+        <p>Direct from certified partner farms. Every stem is handpicked and quality-checked before it reaches you.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h4>Same-Day Delivery</h4>
+        <p>Order before 2 PM and receive your blooms the same day — fresh, on time, every time across the city.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">✂️</div>
+        <h4>Expert Florists</h4>
+        <p>Our award-winning designers craft each arrangement by hand. No mass-produced bundles — ever.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💌</div>
+        <h4>Personal Touch</h4>
+        <p>Add a handwritten card, choose custom wrapping, and personalise your message — it's the little things.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="test-header">
+    <p class="section-tag">Kind Words</p>
+    <h2 class="section-title">What Our Customers <em>Say</em></h2>
+    <p class="section-sub">Over 12,000 happy customers and counting. Here are a few of their stories.</p>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <span class="test-quote">"</span>
+      <p class="test-text">Ordered an anniversary bouquet late evening and it arrived the next morning, still perfectly fresh. My wife was absolutely delighted. Will order again!</p>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-author">
+        <div class="test-avatar av1">RK</div>
+        <div>
+          <div class="test-name">Rohit Kumar</div>
+          <div class="test-role">Regular Customer · Delhi</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card featured">
+      <span class="test-quote">"</span>
+      <p class="test-text">I've ordered from Pétale for three weddings now and each time they exceed expectations. The arrangements are works of art and the team is incredibly professional.</p>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-author">
+        <div class="test-avatar av2" style="background:rgba(255,255,255,0.15);color:white;">PS</div>
+        <div>
+          <div class="test-name" style="color:white">Priya Sharma</div>
+          <div class="test-role" style="color:rgba(255,255,255,0.6)">Event Planner · Mumbai</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <span class="test-quote">"</span>
+      <p class="test-text">The packaging is so thoughtful, almost too pretty to open! The blooms lasted over two weeks. Pétale has completely changed how I think about gifting flowers.</p>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-author">
+        <div class="test-avatar av3">AN</div>
+        <div>
+          <div class="test-name">Anika Nair</div>
+          <div class="test-role">First-Time Buyer · Bangalore</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="newsletter">
+  <div class="newsletter-inner">
+    <p class="section-tag">Stay in Bloom</p>
+    <h2 class="section-title">Get Seasonal<br/>Offers & <em>Inspiration</em></h2>
+    <p class="section-sub">
+      Subscribe for early access to seasonal collections, exclusive discounts, and floral care tips delivered to your inbox.
+    </p>
+    <div class="email-form">
+      <input class="email-input" type="email" placeholder="Your email address" aria-label="Email address"/>
+      <button class="email-submit">Subscribe</button>
+    </div>
+    <div class="newsletter-perks">
+      <span class="newsletter-perk">No spam, ever</span>
+      <span class="newsletter-perk">Unsubscribe anytime</span>
+      <span class="newsletter-perk">₹200 off your first order</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Pétale<span style="color:var(--rose)">.</span></a>
+      <p>Premium handcrafted floral arrangements for every occasion. Ethically sourced, lovingly made.</p>
+      <div class="footer-socials">
+        <button class="social-btn" aria-label="Instagram">📷</button>
+        <button class="social-btn" aria-label="Facebook">🌐</button>
+        <button class="social-btn" aria-label="Pinterest">📌</button>
+        <button class="social-btn" aria-label="Twitter">🐦</button>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Bestsellers</a></li>
+        <li><a href="#">Seasonal</a></li>
+        <li><a href="#">Gift Sets</a></li>
+        <li><a href="#">Subscriptions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Occasions</h5>
+      <ul>
+        <li><a href="#">Weddings</a></li>
+        <li><a href="#">Birthdays</a></li>
+        <li><a href="#">Anniversaries</a></li>
+        <li><a href="#">Sympathy</a></li>
+        <li><a href="#">Corporate</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Help</h5>
+      <ul>
+        <li><a href="#">Delivery Info</a></li>
+        <li><a href="#">Care Guide</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Pétale Florals. All rights reserved.</span>
+    <div style="display:flex;gap:1.5rem">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+    <div class="footer-payments">
+      <span style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-right:4px">We accept:</span>
+      <span class="pay-pill">UPI</span>
+      <span class="pay-pill">Visa</span>
+      <span class="pay-pill">Mastercard</span>
+      <span class="pay-pill">PayTM</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Cart interaction
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = '✓';
+      this.style.background = '#4A6741';
+      setTimeout(() => {
+        this.textContent = '+';
+        this.style.background = '';
+      }, 1200);
+    });
+  });
+  // Wishlist toggle
+  document.querySelectorAll('.wishlist-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = this.textContent === '♡' ? '♥' : '♡';
+      this.style.color = this.textContent === '♥' ? '#D4927A' : '';
+    });
+  });
+  // Email subscription
+  document.querySelector('.email-submit').addEventListener('click', function() {
+    const inp = document.querySelector('.email-input');
+    if (inp.value) {
+      this.textContent = '✓ Subscribed!';
+      this.style.background = '#4A6741';
+      inp.value = '';
+      inp.placeholder = 'You\'re on the list 🌸';
+      setTimeout(() => {
+        this.textContent = 'Subscribe';
+        this.style.background = '';
+        inp.placeholder = 'Your email address';
+      }, 3000);
+    }
+  });
+  // Scroll-based nav styling
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 60 ? '0 4px 24px rgba(44,44,42,0.08)' : 'none';
+  });
+</script>
+</body>
+</html>
